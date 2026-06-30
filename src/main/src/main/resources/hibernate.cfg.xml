@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- ===================== Paramètres de connexion JDBC ===================== -->
+        <!-- Adapter l'URL, le nom d'utilisateur et le mot de passe à votre environnement -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/mini_projet?createDatabaseIfNotExist=true&amp;useSSL=false&amp;serverTimezone=UTC
+        </property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">meriem2004</property>
+
+        <!-- ===================== Dialecte SQL ===================== -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- ===================== Pool de connexions ===================== -->
+        <property name="hibernate.connection.pool_size">10</property>
+
+        <!-- ===================== Affichage et formatage du SQL ===================== -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+        <property name="hibernate.use_sql_comments">true</property>
+
+        <!-- ===================== Génération automatique du schéma =====================
+             update : met à jour le schéma sans supprimer les données existantes
+             create : recrée le schéma à chaque démarrage (perte des données)
+             validate : vérifie seulement que le schéma correspond aux entités
+        -->
+        <property name="hibernate.hbm2ddl.auto">create</property>
+
+        <!-- ===================== Mapping des classes entités ===================== -->
+        <mapping class="ma.projet.beans.Projet"/>
+        <mapping class="ma.projet.beans.Tache"/>
+        <mapping class="ma.projet.beans.Membre"/>
+
+    </session-factory>
+</hibernate-configuration>
